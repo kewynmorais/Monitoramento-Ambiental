@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monitoramento Ambiental</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Monitoramento Ambiental</h1>
+      <p class="sub">ESP32 · Arduino · Raspberry Pi</p>
+    </div>
+    <div class="status"><span id="dot" class="dot"></span><span id="statusTxt">conectando…</span></div>
+  </header>
+
+  <div id="demoBanner" class="banner" hidden>Servidor não encontrado: mostrando dados de demonstração.</div>
+
+  <main>
+    <section id="cards" class="cards" aria-label="Últimas leituras"></section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Histórico</h2>
+        <div id="tabs" class="tabs" role="tablist"></div>
+      </div>
+      <canvas id="grafico" height="280"></canvas>
+    </section>
+
+    <div class="grid2">
+      <section class="panel">
+        <h2>Dispositivos</h2>
+        <ul id="dispositivos" class="lista"></ul>
+      </section>
+      <section class="panel">
+        <h2>Alertas</h2>
+        <ul id="alertas" class="lista"></ul>
+      </section>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
