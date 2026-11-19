@@ -1,13 +1,13 @@
-#include <Wifi.h>
-#include <Httpcliente.h>
+#include <WiFi.h>
+#include <HTTPClient.h>
 
 #define LDR_PIN 34 // Pino Analógico
 
-const char* ssid "nome-da-rede";
+const char* ssid = "nome-da-rede";
 const char* password = "senha-wifi";
 
 //Tem que colocar o IP do py na rede abaixo
-const char* serverUrl "http://192.168.1.100:5000/api/dados";
+const char* serverUrl = "http://172.20.10.5:5000/api/dados";
 
 void setup() {
   Serial.begin(115200);
@@ -17,18 +17,18 @@ void setup() {
     delay(500);
     Serial.print(".");
   }
-  Serial.println("\nESP32_01 conectado ao Wi-Fi!");
+  Serial.println("\nESP32_02 conectado ao Wi-Fi!");
 }
 
 void loop() {
-    if (Wifi.status == WL_CONNECTED) {
+    if (WiFi.status() == WL_CONNECTED) {
         int valorLuz = analogRead(LDR_PIN);
 
     HTTPClient http;
     http.begin(serverUrl);
     http.addHeader("Content-Type", "application/json");
 
-    String jsonPayload = "{\"cliente_id\":\"ESP32_01\",\"temperatura\":" + String(temp) + ",\"humidade\":" + String(hum) + "}";
+    String jsonPayload = "{\"dispositivo\":\"ESP32_02\",\"tipo\":\"luminosidade\",\"valor\":" + String(valorLuz) + "}";
 
     int httpResponseCode = http.POST(jsonPayload);
     Serial.print("Envio ESP32_02 - Status HTTP: ");
@@ -37,4 +37,3 @@ void loop() {
   }
   delay(5000); // Envia a cada 5 segundos
 }
-

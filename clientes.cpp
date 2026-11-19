@@ -1,21 +1,24 @@
-#include <Wifi.h>
-#include <Httpcliente.h>
+#include <WiFi.h>
+#include <HTTPClient.h>
 #include <DHT.h>
 
 #define DHTPIN 4
 #define DHTTYPE DHT11 //Em caso de sensor temp e umidade
 
-const char* ssid "nome-da-rede";
+DHT dht(DHTPIN, DHTTYPE);
+
+const char* ssid = "nome-da-rede";
 const char* password = "senha-wifi";
 
 //Tem que colocar o IP do py na rede abaixo
-const char* serverUrl "http://192.168.1.100:5000/api/dados";
+const char* serverUrl = "http://172.20.10.5:5000/api/dados";
 
-const char DISPOSITIVO_ID "Esp32_Cliente1";
-const char TIPO_SENSOR = "temperatura"; //colocar o sensor aqui
+const char* DISPOSITIVO_ID = "ESP32_01";
+const char* TIPO_SENSOR = "temperatura"; //colocar o sensor aqui
 
 void setup() {
   Serial.begin(115200);
+  dht.begin();
   WiFi.begin(ssid, password);
 
   while (WiFi.status() != WL_CONNECTED) {
@@ -30,16 +33,23 @@ void loop() {
     float temperatura = dht.readTemperature();
     float umidade = dht.readHumidity();
 
-    if (!isnan(temp) && !isnan(hum)) {
-    HTTPClient http;
-    http.begin(serverUrl);
-    http.addHeader("Content-Type", "application/json");
+    if (!isnan(temperatura) && !isnan(umidade)) {
+      HTTPClient http;
+      http.begin(serverUrl);
+      http.addHeader("Content-Type", "application/json");
 
-    String jsonPayload = "{\"cliente_id\":\"ESP32_01\",\"temperatura\":" + String(temp) + ",\"humidade\":" + String(hum) + "}";
+      String jsonPayload = "{\"dispositivo\":\"" + String(DISPOSITIVO_ID) + "\",\"tipo\":\"" + String(TIPO_SENSOR) + "\",\"valor\":" + String(temperatura) + "}";
 
-    int httpResponseCode = http.POST(jsonPayload);
+      int httpResponseCode = http.POST(jsonPayload);
       Serial.print("Envio ESP32_01 - Status HTTP: ");
       Serial.println(httpResponseCode);
+
+      jsonPayload = "{\"dispositivo\":\"" + String(DISPOSITIVO_ID) + "\",\"tipo\":\"umidade\",\"valor\":" + String(umidade) + "}";
+
+      httpResponseCode = http.POST(jsonPayload);
+      Serial.print("Envio ESP32_01 - Status HTTP: ");
+      Serial.println(httpResponseCode);
+
       http.end();
     }
   }
