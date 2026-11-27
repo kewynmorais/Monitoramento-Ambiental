@@ -73,7 +73,7 @@ def listar_dispositivos():
 
     for linha in linhas:
         tempo = time.time() - linha["ultimo_envio"]
-        if tempo < 30:
+        if tempo < 15:
             status = "online"
         else:
             status = "offline"

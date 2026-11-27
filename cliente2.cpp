@@ -1,13 +1,12 @@
 #include <WiFi.h>
 #include <HTTPClient.h>
 
-#define LDR_PIN 34 // Pino Analógico
+#define LDR_PIN 32
 
-const char* ssid = "nome-da-rede";
-const char* password = "senha-wifi";
+const char* ssid = "Monitoramento";
+const char* password = "ambiental2026";
 
-//Tem que colocar o IP do py na rede abaixo
-const char* serverUrl = "http://172.20.10.5:5000/api/dados";
+const char* serverUrl = "http://10.42.0.1:5000/api/dados";
 
 void setup() {
   Serial.begin(115200);
@@ -35,5 +34,5 @@ void loop() {
     Serial.println(httpResponseCode);
     http.end();
   }
-  delay(5000); // Envia a cada 5 segundos
+  delay(5000); 
 }
